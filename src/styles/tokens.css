@@ -1,0 +1,106 @@
+/*
+ * Dotori UI 디자인 토큰.
+ * 모든 값은 4px 픽셀 그리드를 따른다. 다크 모드는 OS 설정을 따르고,
+ * data-theme="light" | "dark" 로 강제할 수 있다.
+ */
+:root {
+  /* 팔레트 */
+  --dt-acorn-50: #fbf4e8;
+  --dt-acorn-100: #f2e1c2;
+  --dt-acorn-300: #d9a86c;
+  --dt-acorn-500: #a8683a;
+  --dt-acorn-700: #6e3f22;
+  --dt-acorn-900: #3a2114;
+  --dt-leaf-300: #8fd07a;
+  --dt-leaf-500: #3f9b4f;
+  --dt-leaf-700: #23622f;
+  --dt-berry-300: #f08a8a;
+  --dt-berry-500: #d0414b;
+  --dt-berry-700: #8c2330;
+  --dt-sky-300: #8cc8f2;
+  --dt-sky-500: #3d7fd0;
+  --dt-sky-700: #23508c;
+  --dt-ink: #1d1712;
+  --dt-paper: #fffaf1;
+
+  /* 의미 토큰 (라이트) */
+  --dt-color-bg: var(--dt-paper);
+  --dt-color-surface: var(--dt-acorn-50);
+  --dt-color-text: var(--dt-ink);
+  --dt-color-text-muted: var(--dt-acorn-700);
+  --dt-color-border: var(--dt-ink);
+  --dt-color-primary: var(--dt-acorn-500);
+  --dt-color-primary-shade: var(--dt-acorn-700);
+  --dt-color-on-primary: var(--dt-paper);
+  --dt-color-secondary: var(--dt-acorn-100);
+  --dt-color-secondary-shade: var(--dt-acorn-300);
+  --dt-color-on-secondary: var(--dt-ink);
+  --dt-color-danger: var(--dt-berry-500);
+  --dt-color-danger-shade: var(--dt-berry-700);
+  --dt-color-on-danger: var(--dt-paper);
+  --dt-color-success: var(--dt-leaf-500);
+  --dt-color-info: var(--dt-sky-500);
+  --dt-color-focus: var(--dt-sky-500);
+
+  /* 픽셀 단위와 간격 */
+  --dt-px: 4px;
+  --dt-space-1: 4px;
+  --dt-space-2: 8px;
+  --dt-space-3: 12px;
+  --dt-space-4: 16px;
+  --dt-space-6: 24px;
+  --dt-space-8: 32px;
+
+  /* 타이포그래피: Galmuri는 사용하는 쪽에서 불러온다 */
+  --dt-font-family: 'Galmuri11', 'Galmuri9', ui-monospace, monospace;
+  --dt-font-size-sm: 12px;
+  --dt-font-size-md: 14px;
+  --dt-font-size-lg: 18px;
+  --dt-line-height: 1.5;
+
+  /* 모션: 픽셀 느낌을 위해 계단식 이징을 쓴다 */
+  --dt-duration: 120ms;
+  --dt-easing: steps(2, end);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --dt-color-bg: #17120e;
+    --dt-color-surface: #241b15;
+    --dt-color-text: var(--dt-acorn-50);
+    --dt-color-text-muted: var(--dt-acorn-300);
+    --dt-color-border: #0a0705;
+    --dt-color-primary: var(--dt-acorn-300);
+    --dt-color-primary-shade: var(--dt-acorn-500);
+    --dt-color-on-primary: var(--dt-ink);
+    --dt-color-secondary: #3a2b20;
+    --dt-color-secondary-shade: #2a1f17;
+    --dt-color-on-secondary: var(--dt-acorn-50);
+    --dt-color-danger: var(--dt-berry-300);
+    --dt-color-danger-shade: var(--dt-berry-500);
+    --dt-color-on-danger: var(--dt-ink);
+    --dt-color-focus: var(--dt-sky-300);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --dt-color-bg: #17120e;
+  --dt-color-surface: #241b15;
+  --dt-color-text: var(--dt-acorn-50);
+  --dt-color-text-muted: var(--dt-acorn-300);
+  --dt-color-border: #0a0705;
+  --dt-color-primary: var(--dt-acorn-300);
+  --dt-color-primary-shade: var(--dt-acorn-500);
+  --dt-color-on-primary: var(--dt-ink);
+  --dt-color-secondary: #3a2b20;
+  --dt-color-secondary-shade: #2a1f17;
+  --dt-color-on-secondary: var(--dt-acorn-50);
+  --dt-color-danger: var(--dt-berry-300);
+  --dt-color-danger-shade: var(--dt-berry-500);
+  --dt-color-on-danger: var(--dt-ink);
+  --dt-color-focus: var(--dt-sky-300);
+  color-scheme: dark;
+}

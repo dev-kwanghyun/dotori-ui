@@ -1,0 +1,32 @@
+/* RPG 대화창 느낌의 컨테이너 */
+.dt-panel {
+  margin: var(--dt-px);
+  padding: var(--dt-space-4);
+  background: var(--dt-color-surface);
+  color: var(--dt-color-text);
+  font-family: var(--dt-font-family);
+  font-size: var(--dt-font-size-md);
+  line-height: var(--dt-line-height);
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-border),
+    0 var(--dt-px) 0 0 var(--dt-color-border),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-border),
+    var(--dt-px) 0 0 0 var(--dt-color-border),
+    inset 0 0 0 var(--dt-px) var(--dt-color-secondary-shade);
+}
+
+.dt-panel__title {
+  margin: 0 0 var(--dt-space-3);
+  font-size: var(--dt-font-size-lg);
+  font-weight: normal;
+  color: var(--dt-color-text);
+}
+
+.dt-panel__title::before {
+  content: '▶ ';
+  color: var(--dt-color-primary);
+}
+
+.dt-panel--raised {
+  background: var(--dt-color-bg);
+}

@@ -1,0 +1,126 @@
+.dt-button {
+  --dt-button-bg: var(--dt-color-primary);
+  --dt-button-shade: var(--dt-color-primary-shade);
+  --dt-button-fg: var(--dt-color-on-primary);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dt-space-2);
+  margin: var(--dt-px);
+  padding: var(--dt-space-2) var(--dt-space-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--dt-button-bg);
+  color: var(--dt-button-fg);
+  font-family: var(--dt-font-family);
+  font-size: var(--dt-font-size-md);
+  line-height: var(--dt-line-height);
+  cursor: pointer;
+  user-select: none;
+  /* 바깥 픽셀 테두리 + 오른쪽 아래 그림자로 입체감을 준다 */
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-border),
+    0 var(--dt-px) 0 0 var(--dt-color-border),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-border),
+    var(--dt-px) 0 0 0 var(--dt-color-border),
+    inset calc(var(--dt-px) * -1) calc(var(--dt-px) * -1) 0 0 var(--dt-button-shade);
+  transition:
+    transform var(--dt-duration) var(--dt-easing),
+    filter var(--dt-duration) var(--dt-easing);
+}
+
+.dt-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.dt-button:active:not(:disabled) {
+  transform: translateY(var(--dt-px));
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-border),
+    0 var(--dt-px) 0 0 var(--dt-color-border),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-border),
+    var(--dt-px) 0 0 0 var(--dt-color-border),
+    inset var(--dt-px) var(--dt-px) 0 0 var(--dt-button-shade);
+}
+
+.dt-button:focus-visible {
+  outline: var(--dt-px) solid var(--dt-color-focus);
+  outline-offset: calc(var(--dt-px) * 2);
+}
+
+.dt-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dt-button[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* variant */
+.dt-button--secondary {
+  --dt-button-bg: var(--dt-color-secondary);
+  --dt-button-shade: var(--dt-color-secondary-shade);
+  --dt-button-fg: var(--dt-color-on-secondary);
+}
+
+.dt-button--danger {
+  --dt-button-bg: var(--dt-color-danger);
+  --dt-button-shade: var(--dt-color-danger-shade);
+  --dt-button-fg: var(--dt-color-on-danger);
+}
+
+.dt-button--ghost {
+  --dt-button-bg: transparent;
+  --dt-button-shade: transparent;
+  --dt-button-fg: var(--dt-color-text);
+}
+
+/* size */
+.dt-button--sm {
+  padding: var(--dt-space-1) var(--dt-space-3);
+  font-size: var(--dt-font-size-sm);
+}
+
+.dt-button--lg {
+  padding: var(--dt-space-3) var(--dt-space-6);
+  font-size: var(--dt-font-size-lg);
+}
+
+.dt-button--full {
+  display: flex;
+  width: calc(100% - var(--dt-px) * 2);
+}
+
+/* 로딩: 점 세 개가 계단식으로 깜빡인다 */
+.dt-button__spinner {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.dt-button__spinner > span {
+  width: var(--dt-px);
+  height: var(--dt-px);
+  background: currentColor;
+  animation: dt-button-blink 900ms steps(1, end) infinite;
+}
+
+.dt-button__spinner > span:nth-child(2) {
+  animation-delay: 300ms;
+}
+
+.dt-button__spinner > span:nth-child(3) {
+  animation-delay: 600ms;
+}
+
+@keyframes dt-button-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}

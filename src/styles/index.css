@@ -1,0 +1,18 @@
+@import './tokens.css';
+
+/* 공통 유틸: 모서리가 1픽셀씩 깎인 픽셀 테두리 */
+.dt-pixel-border {
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-border),
+    0 var(--dt-px) 0 0 var(--dt-color-border),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-border),
+    var(--dt-px) 0 0 0 var(--dt-color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='dt-'],
+  [class*=' dt-'] {
+    transition: none !important;
+    animation: none !important;
+  }
+}
