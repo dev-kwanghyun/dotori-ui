@@ -1,0 +1,75 @@
+/* 단독 Input: 안쪽으로 파인 픽셀 입력창 */
+.dt-input,
+.dt-input-wrap {
+  box-sizing: border-box;
+  margin: var(--dt-px);
+  background: var(--dt-color-field);
+  color: var(--dt-color-text);
+  font-family: var(--dt-font-family);
+  font-size: var(--dt-font-size-md);
+  line-height: var(--dt-line-height);
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-border),
+    0 var(--dt-px) 0 0 var(--dt-color-border),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-border),
+    var(--dt-px) 0 0 0 var(--dt-color-border),
+    inset var(--dt-px) var(--dt-px) 0 0 var(--dt-color-secondary-shade);
+}
+
+.dt-input {
+  min-width: 0;
+  padding: var(--dt-space-2) var(--dt-space-3);
+  border: 0;
+  border-radius: 0;
+}
+
+.dt-input::placeholder {
+  color: var(--dt-color-text-muted);
+  opacity: 0.8;
+}
+
+.dt-input:focus-visible {
+  outline: var(--dt-px) solid var(--dt-color-focus);
+  outline-offset: calc(var(--dt-px) * 2);
+}
+
+.dt-input[aria-invalid='true'],
+.dt-input-wrap:has(> .dt-input[aria-invalid='true']) {
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-danger),
+    0 var(--dt-px) 0 0 var(--dt-color-danger),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-danger),
+    var(--dt-px) 0 0 0 var(--dt-color-danger),
+    inset var(--dt-px) var(--dt-px) 0 0 var(--dt-color-danger-shade);
+}
+
+.dt-input:disabled,
+.dt-input-wrap:has(> .dt-input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* InputWrap: 테두리는 Wrap이 그리고, 안쪽 Input은 투명하게 늘어난다 */
+.dt-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dt-space-2);
+  padding-right: var(--dt-space-2);
+}
+
+.dt-input-wrap > .dt-input {
+  flex: 1;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.dt-input-wrap > .dt-input:focus-visible {
+  outline: none;
+}
+
+.dt-input-wrap:has(> .dt-input:focus-visible) {
+  outline: var(--dt-px) solid var(--dt-color-focus);
+  outline-offset: calc(var(--dt-px) * 2);
+}

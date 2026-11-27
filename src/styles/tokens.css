@@ -38,6 +38,8 @@
   --dt-color-danger: var(--dt-berry-500);
   --dt-color-danger-shade: var(--dt-berry-700);
   --dt-color-on-danger: var(--dt-paper);
+  --dt-color-danger-text: var(--dt-berry-700);
+  --dt-color-field: #ffffff;
   --dt-color-success: var(--dt-leaf-500);
   --dt-color-info: var(--dt-sky-500);
   --dt-color-focus: var(--dt-sky-500);
@@ -81,6 +83,8 @@
     --dt-color-danger: var(--dt-berry-300);
     --dt-color-danger-shade: var(--dt-berry-500);
     --dt-color-on-danger: var(--dt-ink);
+    --dt-color-danger-text: var(--dt-berry-300);
+    --dt-color-field: #0f0b08;
     --dt-color-focus: var(--dt-sky-300);
     color-scheme: dark;
   }
@@ -101,6 +105,8 @@
   --dt-color-danger: var(--dt-berry-300);
   --dt-color-danger-shade: var(--dt-berry-500);
   --dt-color-on-danger: var(--dt-ink);
+  --dt-color-danger-text: var(--dt-berry-300);
+  --dt-color-field: #0f0b08;
   --dt-color-focus: var(--dt-sky-300);
   color-scheme: dark;
 }

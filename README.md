@@ -20,15 +20,15 @@ npm install dotori-ui
 ```
 
 ```tsx
-import { Button, Panel } from 'dotori-ui'
+import { Button, PanelWrap } from 'dotori-ui'
 import 'dotori-ui/style.css'
 
 export function Quest() {
   return (
-    <Panel title="퀘스트 의뢰">
+    <PanelWrap titleProps={{ children: '퀘스트 의뢰' }}>
       <p>도토리 10개를 모아 주세요.</p>
       <Button onClick={() => alert('수락!')}>수락</Button>
-    </Panel>
+    </PanelWrap>
   )
 }
 ```
@@ -44,8 +44,9 @@ export function Quest() {
 | 컴포넌트 | 상태 |
 | --- | --- |
 | Button | ✅ |
-| Panel | ✅ |
-| Input / Textarea | 예정 |
+| PanelTitle, PanelWrap | ✅ |
+| Input, InputWrap | ✅ |
+| Textarea | 예정 |
 | Checkbox / Radio / Switch | 예정 |
 | Modal (Dialog) | 예정 |
 | Toast | 예정 |

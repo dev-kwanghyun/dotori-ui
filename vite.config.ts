@@ -22,5 +22,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['src/test/setup.ts'],
     css: false,
+    // 테스트 이름을 한 줄씩 모두 보여 준다
+    reporters: ['verbose'],
   },
 })

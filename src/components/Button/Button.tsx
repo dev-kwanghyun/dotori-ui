@@ -8,10 +8,8 @@ export type ButtonSize = 'sm' | 'md' | 'lg'
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
-  /** 로딩 중에는 클릭을 막고 aria-busy를 켠다. */
   loading?: boolean
   fullWidth?: boolean
-  /** 라벨 앞에 붙는 아이콘 */
   icon?: ReactNode
   ref?: Ref<HTMLButtonElement>
 }

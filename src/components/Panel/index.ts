@@ -1,2 +1,4 @@
-export { Panel } from './Panel'
-export type { PanelProps } from './Panel'
+export { PanelTitle } from './PanelTitle'
+export type { PanelTitleProps } from './PanelTitle'
+export { PanelWrap } from './PanelWrap'
+export type { PanelWrapProps } from './PanelWrap'
