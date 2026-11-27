@@ -7,15 +7,16 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   tone?: 'default' | 'raised'
   ref?: Ref<HTMLElement>
 }
-export interface TitleProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+
+export interface PanelTitleProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'title'> {
   titleId?: string
-  title?:ReactNode
+  title?: ReactNode
+  ref?: Ref<HTMLHeadingElement>
 }
 
-
-function Title({titleId,title ,...rest}:TitleProps){
-  return(
-    <h2 id={titleId} className="dt-panel__title" {...rest}>
+export function PanelTitle({ titleId, title, className, ...rest }: PanelTitleProps) {
+  return (
+    <h2 id={titleId} className={cx('dt-panel__title', className)} {...rest}>
       {title}
     </h2>
   )
@@ -29,9 +30,7 @@ export function Panel({ title, tone = 'default', className, children, ...rest }:
       aria-labelledby={title ? titleId : undefined}
       {...rest}
     >
-      {title && (
-        <Title titleId={titleId}>{title}</Title>
-      )}
+      {title && <PanelTitle titleId={titleId} title={title} />}
       {children}
     </section>
   )
