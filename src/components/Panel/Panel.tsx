@@ -1,18 +1,7 @@
-import { useId, type HTMLAttributes, type ReactNode, type Ref } from 'react'
+import { useId } from 'react'
+import type { PanelProps, PanelTitleProps } from './Panel.types'
 import { cx } from '../../utils/cx'
 import './Panel.css'
-
-export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  title?: ReactNode
-  tone?: 'default' | 'raised'
-  ref?: Ref<HTMLElement>
-}
-
-export interface PanelTitleProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'title'> {
-  titleId?: string
-  title?: ReactNode
-  ref?: Ref<HTMLHeadingElement>
-}
 
 export function PanelTitle({ titleId, title, className, ...rest }: PanelTitleProps) {
   return (

@@ -1,0 +1,101 @@
+/* 단독 Checkbox: 24px(픽셀 6칸) 상자, 체크 표시는 4px 픽셀 5개로 그린다 */
+.dt-checkbox {
+  --dt-checkbox-mark: var(--dt-color-on-primary);
+
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--dt-px) * 6);
+  height: calc(var(--dt-px) * 6);
+  margin: var(--dt-px);
+  border: 0;
+  border-radius: 0;
+  background-color: var(--dt-color-field);
+  background-repeat: no-repeat;
+  cursor: pointer;
+  vertical-align: middle;
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-border),
+    0 var(--dt-px) 0 0 var(--dt-color-border),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-border),
+    var(--dt-px) 0 0 0 var(--dt-color-border),
+    inset var(--dt-px) var(--dt-px) 0 0 var(--dt-color-secondary-shade);
+  transition: background-color var(--dt-duration) var(--dt-easing);
+}
+
+/* 체크·중간 상태: 칠해지고 오른쪽 아래 그림자로 튀어나온다 */
+.dt-checkbox:checked,
+.dt-checkbox:indeterminate {
+  background-color: var(--dt-color-primary);
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-border),
+    0 var(--dt-px) 0 0 var(--dt-color-border),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-border),
+    var(--dt-px) 0 0 0 var(--dt-color-border),
+    inset calc(var(--dt-px) * -1) calc(var(--dt-px) * -1) 0 0 var(--dt-color-primary-shade);
+}
+
+.dt-checkbox:checked {
+  /* 픽셀 체크: 4px 칸 5개를 계단처럼 놓고, 상자 가운데에 오도록 2px 밀었다 */
+  background-image:
+    linear-gradient(var(--dt-checkbox-mark), var(--dt-checkbox-mark)),
+    linear-gradient(var(--dt-checkbox-mark), var(--dt-checkbox-mark)),
+    linear-gradient(var(--dt-checkbox-mark), var(--dt-checkbox-mark)),
+    linear-gradient(var(--dt-checkbox-mark), var(--dt-checkbox-mark)),
+    linear-gradient(var(--dt-checkbox-mark), var(--dt-checkbox-mark));
+  background-size: var(--dt-px) var(--dt-px);
+  background-position:
+    calc(var(--dt-px) * 0.5) calc(var(--dt-px) * 2.5),
+    calc(var(--dt-px) * 1.5) calc(var(--dt-px) * 3.5),
+    calc(var(--dt-px) * 2.5) calc(var(--dt-px) * 2.5),
+    calc(var(--dt-px) * 3.5) calc(var(--dt-px) * 1.5),
+    calc(var(--dt-px) * 4.5) calc(var(--dt-px) * 0.5);
+}
+
+/* indeterminate는 ref로 설정한다: 가운데 가로 막대 */
+.dt-checkbox:indeterminate {
+  background-image: linear-gradient(var(--dt-checkbox-mark), var(--dt-checkbox-mark));
+  background-size: calc(var(--dt-px) * 3) var(--dt-px);
+  background-position: center;
+}
+
+.dt-checkbox:focus-visible {
+  outline: var(--dt-px) solid var(--dt-color-focus);
+  outline-offset: calc(var(--dt-px) * 2);
+}
+
+.dt-checkbox[aria-invalid='true'] {
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-color-danger),
+    0 var(--dt-px) 0 0 var(--dt-color-danger),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-color-danger),
+    var(--dt-px) 0 0 0 var(--dt-color-danger),
+    inset var(--dt-px) var(--dt-px) 0 0 var(--dt-color-danger-shade);
+}
+
+.dt-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* CheckboxWrap: label이라 글자를 눌러도 체크된다 */
+.dt-checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dt-space-2);
+  color: var(--dt-color-text);
+  font-family: var(--dt-font-family);
+  font-size: var(--dt-font-size-md);
+  line-height: var(--dt-line-height);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dt-checkbox-wrap:has(> .dt-checkbox:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dt-checkbox-wrap > .dt-checkbox:disabled {
+  opacity: 1;
+}

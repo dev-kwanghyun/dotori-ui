@@ -2,6 +2,8 @@ import './styles/index.css'
 
 export { Button } from './components/Button'
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button'
+export { Checkbox, CheckboxWrap } from './components/Checkbox'
+export type { CheckboxProps, CheckboxWrapProps } from './components/Checkbox'
 export { Input, InputWrap } from './components/Input'
 export type { InputProps, InputWrapProps } from './components/Input'
 export { Panel, PanelTitle } from './components/Panel'
