@@ -47,8 +47,9 @@ export function Quest() {
 | Panel, PanelTitle | ✅ |
 | Input, InputWrap | ✅ |
 | Checkbox, CheckboxWrap | ✅ |
+| Radio, RadioWrap | ✅ |
 | Textarea | 예정 |
-| Radio / Switch | 예정 |
+| Switch | 예정 |
 | Modal (Dialog) | 예정 |
 | Toast | 예정 |
 | Tabs | 예정 |

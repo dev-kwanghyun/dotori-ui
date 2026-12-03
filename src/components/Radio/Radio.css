@@ -1,0 +1,80 @@
+.dt-radio {
+  --dt-radio-ring: var(--dt-color-border);
+  --dt-radio-dot: transparent;
+
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--dt-px) * 6);
+  height: calc(var(--dt-px) * 6);
+  margin: var(--dt-px);
+  border: 0;
+  border-radius: 0;
+  background-color: var(--dt-color-field);
+  background-image:
+    linear-gradient(var(--dt-radio-dot), var(--dt-radio-dot)),
+    linear-gradient(var(--dt-radio-ring), var(--dt-radio-ring)),
+    linear-gradient(var(--dt-radio-ring), var(--dt-radio-ring)),
+    linear-gradient(var(--dt-radio-ring), var(--dt-radio-ring)),
+    linear-gradient(var(--dt-radio-ring), var(--dt-radio-ring));
+  background-size:
+    calc(var(--dt-px) * 3) calc(var(--dt-px) * 3),
+    var(--dt-px) var(--dt-px),
+    var(--dt-px) var(--dt-px),
+    var(--dt-px) var(--dt-px),
+    var(--dt-px) var(--dt-px);
+  background-position:
+    center,
+    0 0,
+    100% 0,
+    0 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  vertical-align: middle;
+  box-shadow:
+    0 calc(var(--dt-px) * -1) 0 0 var(--dt-radio-ring),
+    0 var(--dt-px) 0 0 var(--dt-radio-ring),
+    calc(var(--dt-px) * -1) 0 0 0 var(--dt-radio-ring),
+    var(--dt-px) 0 0 0 var(--dt-radio-ring);
+  transition: background-color var(--dt-duration) var(--dt-easing);
+}
+
+.dt-radio:checked {
+  --dt-radio-dot: var(--dt-color-primary);
+}
+
+.dt-radio:focus-visible {
+  outline: var(--dt-px) solid var(--dt-color-focus);
+  outline-offset: calc(var(--dt-px) * 2);
+}
+
+.dt-radio[aria-invalid='true'] {
+  --dt-radio-ring: var(--dt-color-danger);
+}
+
+.dt-radio:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dt-radio-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dt-space-2);
+  color: var(--dt-color-text);
+  font-family: var(--dt-font-family);
+  font-size: var(--dt-font-size-md);
+  line-height: var(--dt-line-height);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dt-radio-wrap:has(> .dt-radio:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dt-radio-wrap > .dt-radio:disabled {
+  opacity: 1;
+}
